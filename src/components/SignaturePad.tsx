@@ -1,10 +1,11 @@
 import React from 'react';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, View } from 'react-native';
 import { Alert } from '../utils/rn';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Signature from 'react-native-signature-canvas';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, fonts, radius } from '../theme';
+import { Text, directional } from '../i18n';
 
 /**
  * Full-screen signature capture.
@@ -64,7 +65,7 @@ const PAD_STYLE = `
   font-family: -apple-system, sans-serif;
 }`;
 
-const styles = StyleSheet.create({
+const styles = directional({
   safe: {
     flex: 1,
     backgroundColor: colors.white,

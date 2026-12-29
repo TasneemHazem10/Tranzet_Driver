@@ -1,14 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  FlatList,
-  Pressable,
-  RefreshControl,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import AppHeader from '../../src/components/AppHeader';
@@ -20,6 +11,7 @@ import { useAuth } from '../../src/store/auth';
 import { Alert } from '../../src/utils/rn';
 import { colors, fonts, PACKAGE_LABELS, radius } from '../../src/theme';
 import { distance, money, relativeTime, scheduledAt } from '../../src/utils/format';
+import { Text, directional, tr } from '../../src/i18n';
 
 const POLL_MS = 8000;
 
@@ -104,7 +96,7 @@ export default function BiddingScreen() {
 
   const withdraw = (item: OfferRequest) => {
     if (!token || !item.my_offer) return;
-    Alert.alert('سحب المزايدة', `هل تريد سحب مزايدتك على الشحنة #${item.tracking_code}؟`, [
+    Alert.alert('سحب المزايدة', `${tr('هل تريد سحب مزايدتك على الشحنة #', 'Withdraw your bid on shipment #')}${item.tracking_code}${tr('؟', '?')}`, [
       { text: 'إلغاء', style: 'cancel' },
       {
         text: 'سحب',
@@ -355,7 +347,7 @@ function BidCard({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   root: { flex: 1, backgroundColor: colors.bodyBg },
   safe: { backgroundColor: 'rgba(255,255,255,0.96)', borderBottomWidth: 1, borderBottomColor: colors.border },
   list: { paddingHorizontal: 14, paddingTop: 12, paddingBottom: 20, gap: 12 },

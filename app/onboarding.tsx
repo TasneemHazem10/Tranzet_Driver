@@ -1,10 +1,5 @@
 import React, { useCallback, useRef, useState } from 'react';
-import {
-  Dimensions,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Dimensions, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
@@ -21,6 +16,7 @@ import Logo from '../src/components/Logo';
 import { PressableScale } from '../src/components/Motion';
 import { useAuth } from '../src/store/auth';
 import { fonts, radius, colors as themeColors, useTheme, type ThemeColors } from '../src/theme';
+import { Text, directional } from '../src/i18n';
 
 const { width } = Dimensions.get('window');
 const TRACK_WIDTH = width - 56;
@@ -293,7 +289,7 @@ function ProgressFill({ scrollX, count }: { scrollX: SharedValue<number>; count:
 }
 
 const makeStyles = (colors: ThemeColors) =>
-  StyleSheet.create({
+  directional({
   safe: { flex: 1, backgroundColor: colors.card },
   page: { width, flex: 1, alignItems: 'center' },
   topRow: { marginTop: 18, height: 62, justifyContent: 'center' },

@@ -9,6 +9,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useMotionActive } from '../hooks/useMotion';
 import { colors as themeColors, useTheme, type ThemeColors } from '../theme';
+import { directional } from '../i18n';
 
 const { width, height } = Dimensions.get('window');
 
@@ -110,7 +111,7 @@ export default function AuthBackdrop({ primary = themeColors.brand, secondary = 
 }
 
 const makeStyles = (colors: ThemeColors) =>
-  StyleSheet.create({
+  directional({
   orbit: {
     position: 'absolute',
     overflow: 'hidden',

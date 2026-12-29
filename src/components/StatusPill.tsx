@@ -1,6 +1,7 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { View } from 'react-native';
 import { colors, fonts, radius } from '../theme';
+import { Text, directional } from '../i18n';
 
 type Props = {
   label: string;
@@ -24,7 +25,7 @@ export default function StatusPill({ label, color = colors.dark, small }: Props)
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   pill: {
     flexDirection: 'row-reverse',
     alignItems: 'center',

@@ -1,13 +1,5 @@
 import React, { useState } from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useForm } from 'react-hook-form';
@@ -21,6 +13,7 @@ import { secureStorage } from '../src/utils/storage';
 import { Alert } from '../src/utils/rn';
 import type { UploadFile } from '../src/utils/uploads';
 import { colors, fonts, radius } from '../src/theme';
+import { Text, directional, tr } from '../src/i18n';
 
 type FormValues = {
   name: string;
@@ -74,7 +67,7 @@ export default function Register() {
     ];
     const missing = docs.find((d) => !d.doc.text.trim() && !d.doc.file);
     if (missing) {
-      const msg = `أدخل رقم أو ارفع صورة ${missing.label}.`;
+      const msg = `${tr('أدخل رقم أو ارفع صورة', 'Enter the number or upload a photo of')} ${missing.label}.`;
       setFormError(msg);
       Alert.alert('المستندات', msg);
       return;
@@ -264,7 +257,7 @@ export default function Register() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   safe: { flex: 1, backgroundColor: colors.background },
   scroll: { paddingHorizontal: 18, paddingTop: 14, paddingBottom: 40 },
   backBtn: {

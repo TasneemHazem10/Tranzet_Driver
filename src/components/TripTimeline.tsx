@@ -1,9 +1,10 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import type { ShipmentStatusRow } from '../api/endpoints';
 import { colors, fonts } from '../theme';
 import { formatDateTime } from '../utils/format';
+import { Text, directional } from '../i18n';
 
 type Props = {
   statuses: ShipmentStatusRow[];
@@ -47,7 +48,7 @@ export default function TripTimeline({ statuses }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   wrap: {
     paddingVertical: 4,
   },

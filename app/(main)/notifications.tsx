@@ -1,13 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  FlatList,
-  Pressable,
-  RefreshControl,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -18,6 +10,7 @@ import { ApiError } from '../../src/api/client';
 import { useAuth } from '../../src/store/auth';
 import { colors, fonts, radius } from '../../src/theme';
 import { relativeTime } from '../../src/utils/format';
+import { Text, directional } from '../../src/i18n';
 
 const ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
   shipment: 'cube-outline',
@@ -180,7 +173,7 @@ function NotificationRow({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   safe: { flex: 1, backgroundColor: colors.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   readAll: {

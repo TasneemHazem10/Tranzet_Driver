@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, {
   useAnimatedStyle,
@@ -10,6 +10,7 @@ import Animated, {
 import { PressableScale } from './Motion';
 import { spring } from './motion/presets';
 import { useTheme, type ThemeColors } from '../theme';
+import { directional } from '../i18n';
 
 type Props = {
   rating: number;
@@ -88,7 +89,7 @@ function StarButton({
 }
 
 const makeStyles = (colors: ThemeColors) =>
-  StyleSheet.create({
+  directional({
   row: {
     flexDirection: 'row',
     justifyContent: 'center',

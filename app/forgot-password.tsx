@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { View } from 'react-native';
 import { Alert } from '../src/utils/rn';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -12,6 +12,7 @@ import { Entrance } from '../src/components/Motion';
 import { authApi } from '../src/api/endpoints';
 import { ApiError } from '../src/api/client';
 import { fonts, useTheme, type ThemeColors } from '../src/theme';
+import { Text, directional, tr } from '../src/i18n';
 
 type FormValues = { phone: string };
 
@@ -26,8 +27,8 @@ export default function ForgotPassword() {
     setLoading(true);
     try {
       const res = await authApi.forgotPassword(phone.trim());
-      const debugMsg = res.debug_code ? `\n\nكود التحقق: ${res.debug_code}` : '';
-      Alert.alert('تم', `تم إرسال كود إعادة التعيين إلى رقمك.${debugMsg}`);
+      const debugMsg = res.debug_code ? `${tr('\n\nكود التحقق:', '\n\nVerification code:')} ${res.debug_code}` : '';
+      Alert.alert('تم', `${tr('تم إرسال كود إعادة التعيين إلى رقمك.', 'A reset code has been sent to your number.')}${debugMsg}`);
       router.replace({
         pathname: '/reset-password',
         params: {
@@ -80,7 +81,7 @@ export default function ForgotPassword() {
 }
 
 const makeStyles = (colors: ThemeColors) =>
-  StyleSheet.create({
+  directional({
   safe: {
     flex: 1,
     backgroundColor: colors.card,

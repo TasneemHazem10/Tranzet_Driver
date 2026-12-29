@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 import * as Device from 'expo-device';
+import { tr } from '../i18n';
 
 /**
  * Resolve the Laravel API base URL.
@@ -93,7 +94,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     const message =
       json?.message ??
       json?.error ??
-      `حدث خطأ غير متوقع (${response.status}).`;
+      `${tr('حدث خطأ غير متوقع', 'An unexpected error occurred')} (${response.status}).`;
     throw new ApiError(message, response.status, json?.errors);
   }
 

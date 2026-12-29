@@ -1,8 +1,9 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, fonts } from '../theme';
+import { Text, useDirection, translate, directional } from '../i18n';
 
 type Props = {
   title: string;
@@ -14,9 +15,10 @@ type Props = {
 
 export default function ScreenHeader({ title, subtitle, back = true, right, left }: Props) {
   const router = useRouter();
+  const dir = useDirection();
 
   return (
-    <View style={styles.row}>
+    <View style={[styles.row, { flexDirection: dir.rowReverse }]}>
       <View style={styles.side}>
         {left ??
           (back ? (
@@ -24,7 +26,7 @@ export default function ScreenHeader({ title, subtitle, back = true, right, left
               onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
               hitSlop={10}
               style={styles.circle}>
-              <Ionicons name="chevron-forward" size={22} color={colors.dark} />
+              <Ionicons name={dir.chevronForward} size={22} color={colors.dark} />
             </Pressable>
           ) : (
             <View style={{ width: 38 }} />
@@ -33,11 +35,11 @@ export default function ScreenHeader({ title, subtitle, back = true, right, left
 
       <View style={styles.middle}>
         <Text style={styles.title} numberOfLines={1}>
-          {title}
+          {translate(title)}
         </Text>
         {!!subtitle && (
           <Text style={styles.subtitle} numberOfLines={1}>
-            {subtitle}
+            {translate(subtitle)}
           </Text>
         )}
       </View>
@@ -47,7 +49,7 @@ export default function ScreenHeader({ title, subtitle, back = true, right, left
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   row: {
     flexDirection: 'row-reverse',
     alignItems: 'center',

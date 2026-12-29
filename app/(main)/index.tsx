@@ -1,15 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  Animated,
-  FlatList,
-  Pressable,
-  RefreshControl,
-  StyleSheet,
-  Text,
-  View,
-  Vibration,
-} from 'react-native';
+import { ActivityIndicator, Animated, FlatList, Pressable, RefreshControl, View, Vibration } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import * as Location from 'expo-location';
@@ -26,6 +16,7 @@ import { useJobBoard } from '../../src/hooks/useJobBoard';
 import { useLocationHeartbeat } from '../../src/hooks/useLocationHeartbeat';
 import { colors, fonts, radius, STATUS_COLOR, STATUS_TEXT } from '../../src/theme';
 import { money } from '../../src/utils/format';
+import { Text, directional, tr } from '../../src/i18n';
 
 /** Radar & requests tab — light emerald palette from driver_app.html. */
 export default function Home() {
@@ -158,7 +149,7 @@ export default function Home() {
               {activeShipment
                 ? 'لديك رحلة نشطة، تابع تفاصيلها من تبويب الرحلة'
                 : isOnline
-                  ? `${board.requests.length} طلب متاح قريب منك`
+                  ? `${board.requests.length} ${tr('طلب متاح قريب منك', 'requests available near you')}`
                   : 'فعّل الاتصال لاستقبال الطلبات'}
             </Text>
           </View>
@@ -333,7 +324,7 @@ function ActiveTripPanel({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   root: { flex: 1, backgroundColor: colors.background },
   safe: { backgroundColor: 'rgba(255,255,255,0.96)', borderBottomWidth: 1, borderBottomColor: colors.border },
   radarBanner: {

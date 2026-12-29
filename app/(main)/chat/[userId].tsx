@@ -1,15 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  FlatList,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { ActivityIndicator, FlatList, KeyboardAvoidingView, Platform, Pressable, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -18,6 +8,7 @@ import { ApiError } from '../../../src/api/client';
 import { useAuth } from '../../../src/store/auth';
 import { colors, fonts, radius } from '../../../src/theme';
 import { formatTime } from '../../../src/utils/format';
+import { Text, directional } from '../../../src/i18n';
 
 const CHAT_POLL_MS = 5000;
 
@@ -181,7 +172,7 @@ function Bubble({ message }: { message: Message }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   safe: { flex: 1, backgroundColor: colors.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   header: {

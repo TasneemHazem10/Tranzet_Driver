@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect } from 'react';
-import { Pressable, StyleSheet, View, ViewStyle } from 'react-native';
+import { Pressable, View, ViewStyle } from 'react-native';
 import Animated, {
   cancelAnimation,
   useAnimatedStyle,
@@ -12,6 +12,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useReducedMotion } from '../hooks/useMotion';
 import { spring, timing } from './motion/presets';
+import { directional } from '../i18n';
 
 type Direction = 'up' | 'down' | 'left' | 'right' | 'fade';
 
@@ -272,7 +273,7 @@ export function Skeleton({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   pulseBase: {
     position: 'absolute',
     top: 0,

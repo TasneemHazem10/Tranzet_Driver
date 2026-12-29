@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { TextInput, View } from 'react-native';
 import {
   Control,
   FieldError,
@@ -19,6 +19,7 @@ import ShakeView, { type ShakeHandle } from './motion/ShakeView';
 import { useReducedMotion } from '../hooks/useMotion';
 import { fonts, radius, useTheme, type ThemeColors } from '../theme';
 import { spring } from './motion/presets';
+import { Text, translate, useDirection, directional } from '../i18n';
 
 type Props<T extends FieldValues> = {
   control: Control<T>;
@@ -44,6 +45,7 @@ export default function FormField<T extends FieldValues>({
   keyboardType = 'default',
 }: Props<T>) {
   const colors = useTheme();
+  const dir = useDirection();
   const styles = makeStyles(colors);
   const reduced = useReducedMotion();
   const {
@@ -89,7 +91,7 @@ export default function FormField<T extends FieldValues>({
 
   return (
     <View style={styles.fieldWrap}>
-      {label && <Text style={styles.label}>{label}</Text>}
+      {label && <Text style={[styles.label, { textAlign: dir.textAlign }]}>{label}</Text>}
       <ShakeView ref={shakeRef} amplitude={9}>
         <Animated.View
           style={[
@@ -111,10 +113,11 @@ export default function FormField<T extends FieldValues>({
           <TextInput
             style={[
               styles.input,
+              { textAlign: dir.textAlign },
               icon && { flex: 1 },
               multiline && styles.inputMultiline,
             ]}
-            placeholder={placeholder}
+            placeholder={translate(placeholder)}
             placeholderTextColor={colors.textLight}
             onChangeText={onChange}
             onBlur={() => {
@@ -140,13 +143,13 @@ export default function FormField<T extends FieldValues>({
           )}
         </Animated.View>
       </ShakeView>
-      {!!error && <Text style={styles.error}>{(error as FieldError).message}</Text>}
+      {!!error && <Text style={[styles.error, { textAlign: dir.textAlign }]}>{translate(String((error as FieldError).message ?? ''))}</Text>}
     </View>
   );
 }
 
 const makeStyles = (colors: ThemeColors) =>
-  StyleSheet.create({
+  directional({
   fieldWrap: {
     marginBottom: 2,
   },

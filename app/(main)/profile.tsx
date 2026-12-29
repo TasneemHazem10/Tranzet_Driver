@@ -1,13 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Alert } from '../../src/utils/rn';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -21,7 +13,9 @@ import Stars from '../../src/components/Stars';
 import { authApi } from '../../src/api/endpoints';
 import { ApiError } from '../../src/api/client';
 import { useAuth } from '../../src/store/auth';
+import { useLanguage } from '../../src/store/language';
 import { colors, fonts, radius, VEHICLE_TYPES } from '../../src/theme';
+import { Text, directional } from '../../src/i18n';
 
 type ProfileForm = {
   name: string;
@@ -59,6 +53,9 @@ const APPROVAL: Record<
 export default function Profile() {
   const router = useRouter();
   const { driver, token, signOut, setDriver } = useAuth();
+  const { language, setLanguage, isRTL, t } = useLanguage();
+  const dirRow = isRTL ? 'row-reverse' : 'row';
+  const textAlign = isRTL ? 'right' : 'left';
 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -133,14 +130,14 @@ export default function Profile() {
             <Text style={styles.name}>{driver?.name ?? '—'}</Text>
             <Text style={styles.phone}>{driver?.phone ?? '—'}</Text>
 
-            <View style={styles.ratingRow}>
+            <View style={[styles.ratingRow, { flexDirection: dirRow }]}>
               <Stars rating={driver?.rating_avg ?? 5} size={16} />
               <Text style={styles.ratingText}>
-                {(driver?.rating_avg ?? 5).toFixed(1)} · {driver?.rating_count ?? 0} تقييم
+                {(driver?.rating_avg ?? 5).toFixed(1)} · {driver?.rating_count ?? 0} {t('تقييم', 'ratings')}
               </Text>
             </View>
 
-            <View style={styles.heroStats}>
+            <View style={[styles.heroStats, { flexDirection: dirRow }]}>
               <View style={styles.heroStat}>
                 <Text style={styles.heroStatValue}>{driver?.total_trips ?? 0}</Text>
                 <Text style={styles.heroStatLabel}>رحلة</Text>
@@ -160,11 +157,11 @@ export default function Profile() {
             </View>
           </View>
 
-          <View style={[styles.banner, { borderColor: `${approval.tone}44`, backgroundColor: `${approval.tone}12` }]}>
+          <View style={[styles.banner, { flexDirection: dirRow, borderColor: `${approval.tone}44`, backgroundColor: `${approval.tone}12` }]}>
             <Ionicons name={approval.icon} size={20} color={approval.tone} />
             <View style={{ flex: 1 }}>
-              <Text style={[styles.bannerTitle, { color: approval.tone }]}>{approval.label}</Text>
-              <Text style={styles.bannerBody}>
+              <Text style={[styles.bannerTitle, { color: approval.tone, textAlign }]}>{approval.label}</Text>
+              <Text style={[styles.bannerBody, { textAlign }]}>
                 {driver?.approval_status === 'rejected' && driver?.rejection_reason
                   ? driver.rejection_reason
                   : approval.body}
@@ -173,7 +170,7 @@ export default function Profile() {
           </View>
 
           <View style={styles.card}>
-            <Text style={styles.cardTitle}>البيانات الشخصية</Text>
+            <Text style={[styles.cardTitle, { textAlign }]}>البيانات الشخصية</Text>
             <FormField
               control={control}
               name="name"
@@ -192,7 +189,7 @@ export default function Profile() {
           </View>
 
           <View style={styles.card}>
-            <Text style={styles.cardTitle}>بيانات المركبة</Text>
+            <Text style={[styles.cardTitle, { textAlign }]}>بيانات المركبة</Text>
             <FormField
               control={control}
               name="vehicle_model"
@@ -225,9 +222,9 @@ export default function Profile() {
           </View>
 
           {!!error && (
-            <View style={styles.errorBox}>
+            <View style={[styles.errorBox, { flexDirection: dirRow }]}>
               <Ionicons name="alert-circle" size={16} color={colors.red} />
-              <Text style={styles.errorText}>{error}</Text>
+              <Text style={[styles.errorText, { textAlign }]}>{error}</Text>
             </View>
           )}
 
@@ -242,20 +239,43 @@ export default function Profile() {
               icon="star-outline"
               label="تقييماتي"
               onPress={() => router.push('/ratings')}
+              rowDir={dirRow}
             />
             <LinkRow
               icon="wallet-outline"
               label="أرباحي والرصيد"
               onPress={() => router.push('/earnings')}
+              rowDir={dirRow}
             />
             <LinkRow
               icon="cube-outline"
               label="رحلاتي"
               onPress={() => router.push('/trips')}
+              rowDir={dirRow}
             />
           </View>
 
-          <Pressable style={styles.logout} onPress={confirmLogout}>
+          <View style={styles.card}>
+            <Text style={[styles.cardTitle, { textAlign }]}>{t('الإعدادات', 'Settings')}</Text>
+            <Text style={[styles.settingLabel, { textAlign }]}>{t('لغة التطبيق', 'App language')}</Text>
+            <View style={styles.langRow}>
+              <Pressable
+                onPress={() => setLanguage('ar')}
+                style={[styles.langOption, language === 'ar' && styles.langOptionActive]}>
+                <Text style={[styles.langOptionText, language === 'ar' && styles.langOptionTextActive]}>العربية</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => setLanguage('en')}
+                style={[styles.langOption, language === 'en' && styles.langOptionActive]}>
+                <Text style={[styles.langOptionText, language === 'en' && styles.langOptionTextActive]}>English</Text>
+              </Pressable>
+            </View>
+            <Text style={[styles.settingHint, { textAlign }]}>
+              {t('غيّر لغة الواجهة بين العربية والإنجليزية.', 'Switch the app interface between Arabic and English.')}
+            </Text>
+          </View>
+
+          <Pressable style={[styles.logout, { flexDirection: dirRow as any }]} onPress={confirmLogout}>
             <Ionicons name="log-out-outline" size={19} color={colors.red} />
             <Text style={styles.logoutText}>تسجيل الخروج</Text>
           </Pressable>
@@ -275,17 +295,20 @@ function LinkRow({
   icon,
   label,
   onPress,
+  rowDir = 'row-reverse',
 }: {
   icon: keyof typeof Ionicons.glyphMap;
   label: string;
   onPress: () => void;
+  rowDir?: 'row' | 'row-reverse';
 }) {
+  const isRTL = rowDir === 'row-reverse';
   return (
     <Pressable
       onPress={onPress}
-      style={({ pressed }) => [styles.linkRow, pressed && { opacity: 0.7 }]}>
-      <Ionicons name="chevron-back" size={16} color={colors.textLight} />
-      <Text style={styles.linkLabel}>{label}</Text>
+      style={({ pressed }) => [styles.linkRow, { flexDirection: rowDir }, pressed && { opacity: 0.7 }]}>
+      <Ionicons name={isRTL ? 'chevron-back' : 'chevron-forward'} size={16} color={colors.textLight} />
+      <Text style={[styles.linkLabel, { textAlign: isRTL ? 'right' : 'left' }]}>{label}</Text>
       <View style={styles.linkIcon}>
         <Ionicons name={icon} size={17} color={colors.dark} />
       </View>
@@ -293,7 +316,7 @@ function LinkRow({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   safe: { flex: 1, backgroundColor: colors.background },
   scroll: { paddingHorizontal: 16, paddingBottom: 24 },
   hero: {
@@ -422,6 +445,22 @@ const styles = StyleSheet.create({
     marginTop: 14,
   },
   logoutText: { fontFamily: fonts.bold, fontSize: 15, color: colors.red },
+  settingLabel: { fontFamily: fonts.semiBold, fontSize: 13, color: colors.slate600, marginBottom: 10 },
+  settingHint: { fontFamily: fonts.regular, fontSize: 11.5, color: colors.textGray, marginTop: 10, lineHeight: 18 },
+  langRow: { flexDirection: 'row', gap: 10 },
+  langOption: {
+    flex: 1,
+    minHeight: 44,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.divider,
+    backgroundColor: colors.surfaceSubtle,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  langOptionActive: { borderColor: colors.green, backgroundColor: colors.greenLight },
+  langOptionText: { fontFamily: fonts.semiBold, fontSize: 14, color: colors.slate600 },
+  langOptionTextActive: { color: colors.greenDark, fontFamily: fonts.bold },
   version: {
     fontFamily: fonts.medium,
     fontSize: 11,

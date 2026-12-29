@@ -1,16 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  Linking,
-  Modal,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Image, Linking, Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
@@ -30,6 +19,7 @@ import { appendDataUrlFile, appendFile, type UploadFile } from '../../src/utils/
 import { Alert } from '../../src/utils/rn';
 import { colors, fonts, PACKAGE_LABELS, radius, VEHICLE_TYPES } from '../../src/theme';
 import { haversineKm, money } from '../../src/utils/format';
+import { Text, directional, tr, getLanguage } from '../../src/i18n';
 
 const MAP_IMAGE = require('../../assets/images/design-map.png');
 
@@ -76,7 +66,7 @@ function describeStep(step: RouteStep | null | undefined): [icon: string, text: 
   if (!step) return ['straight', 'اتبع الطريق نحو وجهتك'];
   if (step.type === 'arrive') return ['location_on', 'أنت على وشك الوصول'];
   const [icon, text] = TURNS[step.modifier] ?? TURNS.straight;
-  return [icon, step.road ? `${text} نحو ${step.road}` : text];
+  return [icon, step.road ? `${text} ${tr('نحو', 'toward')} ${step.road}` : text];
 }
 
 /** "مخازن B3، العاشر من رمضان" -> headline + the rest of the address. */
@@ -235,7 +225,7 @@ export default function RideScreen() {
 
   const vehicleName =
     driver?.vehicle_model || VEHICLE_TYPES[driver?.vehicle_type ?? ''] || driver?.vehicle_type;
-  const vehicleLabel = vehicleName ? `شاحنتك (${vehicleName})` : 'شاحنتك';
+  const vehicleLabel = vehicleName ? `${tr('شاحنتك', 'Your Truck')} (${vehicleName})` : 'شاحنتك';
 
   const [placeTitle, placeRest] = splitAddress(shipment?.dropoff_address ?? '');
   const customerName = shipment?.customer.name ?? '';
@@ -384,7 +374,7 @@ export default function RideScreen() {
 
       Alert.alert(
         'تم تأكيد الوصول والتسليم',
-        `أحسنت! أرباحك من الرحلة ${money(res.earnings ?? shipment.earnings)}.`,
+        `${tr('أحسنت! أرباحك من الرحلة', 'Well done! You earned')} ${money(res.earnings ?? shipment.earnings)}.`,
         [{ text: 'حسناً', onPress: () => router.replace('/') }],
       );
     } catch (e) {
@@ -621,13 +611,13 @@ export default function RideScreen() {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.cargoTitle} numberOfLines={2}>
-                  {shipment.notes || `شحنة ${PACKAGE_LABELS[shipment.package_type] ?? 'متوسطة'}`}
+                  {shipment.notes || getLanguage() === 'en' ? `${tr(PACKAGE_LABELS[shipment.package_type] ?? 'متوسطة')} Shipment` : `شحنة ${PACKAGE_LABELS[shipment.package_type] ?? 'متوسطة'}`}
                 </Text>
                 <View style={styles.cargoMetaRow}>
                   <Text style={styles.cargoMeta}>
                     {shipment.weight_kg
-                      ? `الوزن الصافي: ${arInt(shipment.weight_kg)} كجم`
-                      : `الحجم: ${PACKAGE_LABELS[shipment.package_type] ?? 'متوسطة'}`}
+                      ? `${tr('الوزن الصافي:', 'Net weight:')} ${arInt(shipment.weight_kg)} ${tr('كجم', 'kg')}`
+                      : `${tr('الحجم:', 'Size:')} ${tr(PACKAGE_LABELS[shipment.package_type] ?? 'متوسطة')}`}
                   </Text>
                   <View style={styles.metaDot} />
                   <Text style={styles.cargoMeta}>
@@ -829,7 +819,7 @@ function GoogleG() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   root: { flex: 1, backgroundColor: colors.bodyBg },
   safe: { backgroundColor: 'rgba(255,255,255,0.96)', borderBottomWidth: 1, borderBottomColor: colors.border },
   content: { backgroundColor: colors.background, paddingBottom: 12 },

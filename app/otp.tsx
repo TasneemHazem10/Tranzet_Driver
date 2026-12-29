@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { View } from 'react-native';
 import { Alert } from '../src/utils/rn';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -12,6 +12,7 @@ import { authApi, type OtpPurpose } from '../src/api/endpoints';
 import { ApiError } from '../src/api/client';
 import { useAuth } from '../src/store/auth';
 import { fonts, useTheme, type ThemeColors } from '../src/theme';
+import { Text, directional, tr } from '../src/i18n';
 
 const RESEND_SECONDS = 45;
 
@@ -77,8 +78,8 @@ export default function Otp() {
         setSeconds(RESEND_SECONDS);
         setCode(res.debug_code);
       }
-      const debugMsg = res.debug_code ? `\n\nكود التحقق: ${res.debug_code}` : '';
-      Alert.alert('تم', `تم إعادة إرسال الكود.${debugMsg}`);
+      const debugMsg = res.debug_code ? `${tr('\n\nكود التحقق:', '\n\nVerification code:')} ${res.debug_code}` : '';
+      Alert.alert('تم', `${tr('تم إعادة إرسال الكود.', 'Code resent.')}${debugMsg}`);
     } catch (e) {
       Alert.alert('تنبيه', e instanceof ApiError ? e.message : 'تعذر إعادة الإرسال.');
     } finally {
@@ -141,7 +142,7 @@ export default function Otp() {
 }
 
 const makeStyles = (colors: ThemeColors) =>
-  StyleSheet.create({
+  directional({
   safe: {
     flex: 1,
     backgroundColor: colors.card,

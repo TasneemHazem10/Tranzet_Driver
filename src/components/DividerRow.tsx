@@ -1,7 +1,8 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { View } from 'react-native';
 import { Entrance } from './Motion';
 import { fonts, useTheme, type ThemeColors } from '../theme';
+import { Text, directional } from '../i18n';
 
 type Props = {
   label?: string;
@@ -22,7 +23,7 @@ export default function DividerRow({ label = 'أو' }: Props) {
 }
 
 const makeStyles = (colors: ThemeColors) =>
-  StyleSheet.create({
+  directional({
   row: {
     flexDirection: 'row',
     alignItems: 'center',

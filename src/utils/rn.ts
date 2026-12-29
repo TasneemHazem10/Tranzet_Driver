@@ -1,4 +1,5 @@
 import { Alert as RNAlert, Platform } from 'react-native';
+import { translate } from '../i18n/translate';
 
 type AlertButton = {
   text: string;
@@ -30,10 +31,13 @@ function webAlert(title: string, message?: string, buttons?: AlertButton[]) {
  */
 export const Alert = {
   alert(title: string, message?: string, buttons?: AlertButton[]): void {
+    const t = translate(title);
+    const m = message ? translate(message) : undefined;
+    const b = buttons?.map((item) => ({ ...item, text: translate(item.text) }));
     if (Platform.OS === 'web') {
-      webAlert(title, message, buttons);
+      webAlert(t, m, b);
       return;
     }
-    RNAlert.alert(title, message, buttons as never);
+    RNAlert.alert(t, m, b as never);
   },
 };

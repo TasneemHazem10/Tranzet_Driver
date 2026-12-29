@@ -1,18 +1,11 @@
 import React, { useState } from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Image, Pressable, TextInput, View } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Alert } from '../utils/rn';
 import type { UploadFile } from '../utils/uploads';
 import { colors, fonts } from '../theme';
+import { Text, directional } from '../i18n';
 
 const MAX_DOC_BYTES = 5 * 1024 * 1024;
 
@@ -154,7 +147,7 @@ export default function DocPicker({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   card: {
     backgroundColor: colors.white,
     borderRadius: 16,

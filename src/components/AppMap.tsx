@@ -1,6 +1,7 @@
 import React from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { colors, fonts, radius } from '../theme';
+import { Text, directional } from '../i18n';
 
 /**
  * `react-native-maps` ships a native-only implementation. Its barrel file pulls
@@ -39,7 +40,7 @@ export const PROVIDER_GOOGLE: unknown = maps ? maps.PROVIDER_GOOGLE : null;
 
 export default MapView;
 
-const styles = StyleSheet.create({
+const styles = directional({
   placeholder: {
     alignItems: 'center',
     backgroundColor: colors.divider,

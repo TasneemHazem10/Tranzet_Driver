@@ -1,17 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  FlatList,
-  Image,
-  Modal,
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { ActivityIndicator, FlatList, Image, Modal, Pressable, RefreshControl, ScrollView, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -27,6 +15,7 @@ import { useAuth } from '../../src/store/auth';
 import { Alert } from '../../src/utils/rn';
 import { colors, fonts, radius, VEHICLE_TYPES } from '../../src/theme';
 import { money, relativeTime } from '../../src/utils/format';
+import { Text, directional } from '../../src/i18n';
 
 type Tab = 'drivers' | 'admins' | 'offers' | 'approved' | 'settings';
 
@@ -695,7 +684,7 @@ function SettingsCard({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   safe: { flex: 1, backgroundColor: colors.background },
   header: {
     backgroundColor: colors.white,

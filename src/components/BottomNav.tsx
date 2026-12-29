@@ -1,8 +1,9 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useRouter, type Href } from 'expo-router';
 import Symbol from './Symbol';
 import { colors, fonts } from '../theme';
+import { Text, directional } from '../i18n';
 
 export type NavKey =
   | 'radar'
@@ -68,7 +69,7 @@ export default function BottomNav({ active }: { active: NavKey }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   bar: {
     backgroundColor: colors.white,
     borderTopWidth: 1,

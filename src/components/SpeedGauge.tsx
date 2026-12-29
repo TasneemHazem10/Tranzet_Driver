@@ -1,7 +1,8 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { colors, fonts } from '../theme';
+import { Text, directional } from '../i18n';
 
 const RADIUS = 15.9155; // circumference of 100 units, as in the design's SVG
 
@@ -26,7 +27,7 @@ export default function SpeedGauge({ value, percent }: { value: string; percent:
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   box: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   svg: { position: 'absolute', transform: [{ rotate: '-90deg' }] },
   value: { fontFamily: fonts.black, fontSize: 15, color: colors.slate900 },

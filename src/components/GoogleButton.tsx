@@ -1,7 +1,8 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { View } from 'react-native';
 import { PressableScale } from './Motion';
 import { fonts, radius, useTheme, type ThemeColors } from '../theme';
+import { Text, directional } from '../i18n';
 
 type Props = { onPress?: () => void; disabled?: boolean };
 
@@ -25,7 +26,7 @@ export default function GoogleButton({ onPress, disabled }: Props) {
 }
 
 const makeStyles = (colors: ThemeColors) =>
-  StyleSheet.create({
+  directional({
   button: {
     height: 56,
     borderRadius: radius.lg,

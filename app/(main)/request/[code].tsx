@@ -1,14 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  Animated,
-  Linking,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Animated, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import MapView, { Marker, PROVIDER_GOOGLE } from '../../../src/components/AppMap';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -29,6 +20,7 @@ import {
   STATUS_TEXT,
 } from '../../../src/theme';
 import { distance, money, regionFor, scheduledAt } from '../../../src/utils/format';
+import { Text, directional } from '../../../src/i18n';
 
 /** Full job detail, shown before the driver commits to accepting. */
 export default function RequestDetail() {
@@ -301,7 +293,7 @@ function Detail({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   safe: { flex: 1, backgroundColor: colors.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
   emptyText: {

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Pressable, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import type { Shipment } from '../api/endpoints';
 import {
@@ -13,6 +13,7 @@ import {
 } from '../theme';
 import { distance, money, scheduledAt } from '../utils/format';
 import StatusPill from './StatusPill';
+import { Text, directional } from '../i18n';
 
 type Props = {
   shipment: Shipment;
@@ -198,7 +199,7 @@ export default function RequestCard({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   card: {
     backgroundColor: colors.white,
     borderRadius: radius.md,

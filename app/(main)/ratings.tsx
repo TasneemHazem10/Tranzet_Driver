@@ -1,12 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  FlatList,
-  RefreshControl,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, FlatList, RefreshControl, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import ScreenHeader from '../../src/components/ScreenHeader';
@@ -16,6 +9,7 @@ import { ApiError } from '../../src/api/client';
 import { useAuth } from '../../src/store/auth';
 import { colors, fonts, radius } from '../../src/theme';
 import { formatDate } from '../../src/utils/format';
+import { Text, directional, tr } from '../../src/i18n';
 
 export default function Ratings() {
   const { token } = useAuth();
@@ -85,7 +79,7 @@ export default function Ratings() {
               <Text style={styles.avgValue}>{avg.toFixed(1)}</Text>
               <Stars rating={avg} size={26} />
               <Text style={styles.avgCount}>
-                {data?.rating_count ? `من ${data.rating_count} تقييم` : 'لا توجد تقييمات بعد'}
+                {data?.rating_count ? `${tr('من', 'From')} ${data.rating_count} ${tr('تقييم', 'ratings')}` : 'لا توجد تقييمات بعد'}
               </Text>
 
               <View style={styles.distribution}>
@@ -152,7 +146,7 @@ export default function Ratings() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   safe: { flex: 1, backgroundColor: colors.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   listContent: { paddingHorizontal: 16, paddingBottom: 24 },

@@ -1,6 +1,7 @@
 import React from 'react';
-import { StyleSheet, Text } from 'react-native';
+import {  } from 'react-native';
 import { colors } from '../theme';
+import { Text, directional } from '../i18n';
 
 type Props = {
   width?: number;
@@ -16,7 +17,7 @@ export default function Logo({ width = 120, variant = 'dark' }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   wordmark: {
     letterSpacing: 6,
     fontWeight: '900',

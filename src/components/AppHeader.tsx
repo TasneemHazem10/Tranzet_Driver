@@ -1,9 +1,10 @@
 import React from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import Symbol from './Symbol';
 import { colors, fonts } from '../theme';
 import { egp } from '../utils/format';
+import { Text, directional } from '../i18n';
 
 type Props = {
   /** Balance shown in the header pill (falls back to the driver's balance). */
@@ -50,7 +51,7 @@ export default function AppHeader({ balance, tripAmount, profileImage, onProfile
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   header: {
     backgroundColor: 'rgba(255,255,255,0.96)',
     borderBottomWidth: 1,

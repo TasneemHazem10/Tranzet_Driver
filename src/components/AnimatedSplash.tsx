@@ -14,6 +14,7 @@ import { useReducedMotion } from '../hooks/useMotion';
 import { useTheme, type ThemeColors } from '../theme';
 import Logo from './Logo';
 import { spring } from './motion/presets';
+import { directional } from '../i18n';
 
 export default function AnimatedSplash() {
   const colors = useTheme();
@@ -138,7 +139,7 @@ export default function AnimatedSplash() {
 }
 
 const makeStyles = (colors: ThemeColors) =>
-  StyleSheet.create({
+  directional({
   container: {
     flex: 1,
     backgroundColor: colors.brand,

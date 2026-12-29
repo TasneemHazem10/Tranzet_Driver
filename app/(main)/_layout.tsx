@@ -1,8 +1,9 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { Stack } from 'expo-router';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { colors } from '../../src/theme';
+import { directional } from '../../src/i18n';
 
 export default function MainLayout() {
   return (
@@ -31,6 +32,6 @@ export default function MainLayout() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   flex: { flex: 1 },
 });

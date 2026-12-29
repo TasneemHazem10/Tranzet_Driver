@@ -1,12 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  FlatList,
-  RefreshControl,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, FlatList, RefreshControl, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import AppHeader from '../../../src/components/AppHeader';
@@ -20,6 +13,7 @@ import { ApiError } from '../../../src/api/client';
 import { useAuth } from '../../../src/store/auth';
 import { colors, EARNING_TYPE_LABELS, fonts, radius } from '../../../src/theme';
 import { formatDateTime, money } from '../../../src/utils/format';
+import { Text, directional } from '../../../src/i18n';
 
 /** Earnings tab — light emerald surfaces matching driver_app.html. */
 export default function Earnings() {
@@ -219,7 +213,7 @@ function TransactionRow({ transaction }: { transaction: DriverWalletTransaction 
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   root: { flex: 1, backgroundColor: colors.background },
   safe: { backgroundColor: 'rgba(255,255,255,0.96)', borderBottomWidth: 1, borderBottomColor: colors.border },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },

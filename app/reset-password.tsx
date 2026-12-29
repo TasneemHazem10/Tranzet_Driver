@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { View } from 'react-native';
 import { Alert } from '../src/utils/rn';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -13,6 +13,7 @@ import { Entrance } from '../src/components/Motion';
 import { authApi } from '../src/api/endpoints';
 import { ApiError } from '../src/api/client';
 import { fonts, useTheme, type ThemeColors } from '../src/theme';
+import { Text, directional } from '../src/i18n';
 
 type FormValues = { password: string; confirm: string };
 
@@ -106,7 +107,7 @@ export default function ResetPassword() {
 }
 
 const makeStyles = (colors: ThemeColors) =>
-  StyleSheet.create({
+  directional({
   safe: {
     flex: 1,
     backgroundColor: colors.card,

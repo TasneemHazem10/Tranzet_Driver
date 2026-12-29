@@ -1,13 +1,5 @@
 import React, { useState } from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useForm } from 'react-hook-form';
@@ -19,6 +11,7 @@ import { ApiError } from '../src/api/client';
 import { secureStorage } from '../src/utils/storage';
 import { Alert } from '../src/utils/rn';
 import { colors, fonts, radius } from '../src/theme';
+import { Text, directional } from '../src/i18n';
 
 type FormValues = {
   name: string;
@@ -188,7 +181,7 @@ export default function AdminRegister() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   safe: { flex: 1, backgroundColor: colors.background },
   scroll: { paddingHorizontal: 20, paddingTop: 14, paddingBottom: 40 },
   backBtn: {

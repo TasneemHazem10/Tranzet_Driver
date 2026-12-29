@@ -1,15 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  Animated,
-  Image,
-  Linking,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Animated, Image, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import MapView, { Marker, PROVIDER_GOOGLE } from '../../../src/components/AppMap';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -35,6 +25,7 @@ import {
   STATUS_TEXT,
 } from '../../../src/theme';
 import { money, regionFor, scheduledAt } from '../../../src/utils/format';
+import { Text, directional } from '../../../src/i18n';
 
 const TRIP_POLL_MS = 10000;
 const MAX_PROOF_BYTES = 5 * 1024 * 1024;
@@ -590,7 +581,7 @@ function SuccessState({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   safe: { flex: 1, backgroundColor: colors.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, paddingHorizontal: 32 },
   emptyText: { fontFamily: fonts.semiBold, fontSize: 14, color: colors.textGray, textAlign: 'center' },

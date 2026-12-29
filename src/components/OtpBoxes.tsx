@@ -6,7 +6,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { TextInput, View } from 'react-native';
 import Animated, {
   interpolateColor,
   useAnimatedStyle,
@@ -20,6 +20,7 @@ import { Entrance } from './Motion';
 import ShakeView, { type ShakeHandle } from './motion/ShakeView';
 import { spring } from './motion/presets';
 import { fonts, radius, useTheme, type ThemeColors } from '../theme';
+import { directional } from '../i18n';
 
 type Props = {
   length?: number;
@@ -182,7 +183,7 @@ const OtpBox = forwardRef<TextInput, OtpBoxProps>(function OtpBox(
 });
 
 const makeStyles = (colors: ThemeColors) =>
-  StyleSheet.create({
+  directional({
   row: {
     flexDirection: 'row',
     justifyContent: 'center',

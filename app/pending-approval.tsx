@@ -1,12 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -16,6 +9,7 @@ import { ApiError } from '../src/api/client';
 import { useAuth } from '../src/store/auth';
 import { secureStorage } from '../src/utils/storage';
 import { colors, fonts, radius } from '../src/theme';
+import { Text, directional, tr } from '../src/i18n';
 
 type PendingCredentials = {
   role: Role;
@@ -193,7 +187,7 @@ export default function PendingApproval() {
           <View style={styles.waitBox}>
             <ActivityIndicator color={colors.greenDark} size="small" />
             <Text style={styles.waitText}>
-              نتحقق من الاعتماد تلقائياً{lastChecked ? ` • آخر فحص ${lastChecked}` : '...'}
+              نتحقق من الاعتماد تلقائياً{lastChecked ? ` • ${tr('آخر فحص', 'Last checked')} ${lastChecked}` : '...'}
             </Text>
           </View>
         )}
@@ -218,7 +212,7 @@ export default function PendingApproval() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   safe: { flex: 1, backgroundColor: colors.background },
   scroll: {
     flexGrow: 1,

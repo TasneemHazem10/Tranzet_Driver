@@ -1,13 +1,5 @@
 import React, { useEffect } from 'react';
-import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextStyle,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, TextStyle, View, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, {
   useAnimatedStyle,
@@ -21,6 +13,7 @@ import Animated, {
 import { useReducedMotion } from '../hooks/useMotion';
 import { fonts, radius, useTheme, type ThemeColors } from '../theme';
 import { spring } from './motion/presets';
+import { Text, directional } from '../i18n';
 
 const SHEEN_WIDTH = 64;
 
@@ -172,7 +165,7 @@ export default function AppButton({
 }
 
 const makeStyles = (colors: ThemeColors) =>
-  StyleSheet.create({
+  directional({
   constrained: {
     alignSelf: 'center',
     width: '80%',

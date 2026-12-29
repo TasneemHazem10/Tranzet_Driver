@@ -1,5 +1,4 @@
 import React from 'react';
-import { I18nManager, Platform } from 'react-native';
 import { SplashScreen, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
@@ -12,19 +11,14 @@ import { NotoSansArabic_800ExtraBold } from '@expo-google-fonts/noto-sans-arabic
 import { NotoSansArabic_900Black } from '@expo-google-fonts/noto-sans-arabic/900Black';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { AuthProvider } from '../src/store/auth';
+import { LanguageProvider, useLanguage } from '../src/store/language';
 import { usePushNotifications } from '../src/hooks/usePushNotifications';
 import { useTheme } from '../src/theme';
 import AnimatedSplash from '../src/components/AnimatedSplash';
+import { configureRTLPolicy } from '../src/i18n/nativeDirection';
 
-I18nManager.allowRTL(true);
-I18nManager.forceRTL(true);
-// Keep 'left'/'right' meaning the physical side, as on the web, so the
-// right-aligned Arabic text styles are not mirrored back to the left.
-I18nManager.swapLeftAndRightInRTL(false);
-// react-native-web takes its direction from the document instead.
-if (Platform.OS === 'web' && typeof document !== 'undefined') {
-  document.documentElement.dir = 'rtl';
-}
+// Direction is managed by LanguageProvider (Arabic RTL by default, English LTR).
+configureRTLPolicy();
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -58,6 +52,12 @@ function PushRegistrar() {
   return null;
 }
 
+/** Remount the navigator when the language changes so direction-bound styles rebuild. */
+function LanguageStack() {
+  const { language } = useLanguage();
+  return <ThemedStack key={language} />;
+}
+
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     NotoSansArabic_400Regular,
@@ -81,11 +81,13 @@ export default function RootLayout() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <AuthProvider>
-        <PushRegistrar />
-        <StatusBar style="dark" />
-        <ThemedStack />
-      </AuthProvider>
+      <LanguageProvider>
+        <AuthProvider>
+          <PushRegistrar />
+          <StatusBar style="dark" />
+          <LanguageStack />
+        </AuthProvider>
+      </LanguageProvider>
     </GestureHandlerRootView>
   );
 }

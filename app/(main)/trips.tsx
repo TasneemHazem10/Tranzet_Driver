@@ -1,13 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  ActivityIndicator,
-  FlatList,
-  Pressable,
-  RefreshControl,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -19,6 +11,7 @@ import { ApiError } from '../../src/api/client';
 import { useAuth } from '../../src/store/auth';
 import { colors, fonts, radius, STATUS_COLOR, STATUS_TEXT } from '../../src/theme';
 import { money, relativeTime } from '../../src/utils/format';
+import { Text, directional } from '../../src/i18n';
 
 type Filter = 'all' | 'active' | 'delivered' | 'canceled';
 
@@ -190,7 +183,7 @@ function TripCard({ shipment, onPress }: { shipment: Shipment; onPress: () => vo
   );
 }
 
-const styles = StyleSheet.create({
+const styles = directional({
   safe: { flex: 1, backgroundColor: colors.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   filterRow: {
