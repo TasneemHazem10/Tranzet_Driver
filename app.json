@@ -1,25 +1,71 @@
 {
   "expo": {
-    "name": "driver-tranzit",
-    "slug": "driver-tranzit",
+    "name": "Tranzet Driver",
+    "slug": "tranzit-driver",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/images/icon.png",
+    "scheme": "tranzitdriver",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.tranzit.driver",
+      "config": {
+        "googleMapsApiKey": "AIzaSyDrzPTEiAG3SzfIOsmfs0YAyFjJLiByqr8"
+      }
     },
     "android": {
+      "package": "com.tranzit.driver",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#22C55E"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyDFJVPI73Mn5PiX03CZL8F1475yC0dVeBg"
+        }
+      }
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#22C55E",
+          "image": "./assets/images/splash-logo.png",
+          "imageWidth": 180
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "يحتاج تطبيق ترانزت للسائق الوصول لموقعك لتوجيهك لطلبات الشحن وخدمة العملاء.",
+          "locationAlwaysAndWhenInUsePermission": "يحتاج تطبيق ترانزت للسائق الوصول لموقعك لتوجيهه لطلبات الشحن."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "يحتاج تطبيق ترانزت للسائق الوصول لصورك لالتقاط إثبات التسليم.",
+          "cameraPermission": "يحتاج تطبيق ترانزت للسائق استخدام الكاميرا لالتقاط إثبات التسليم."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/splash-logo.png",
+          "color": "#22C55E"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }
